@@ -1,0 +1,629 @@
+/*
+ * SportZone - Hoja de estilos fuente (Tailwind CSS).
+ * Se compila a css/styles.css con: npm run build:css
+ *
+ * Convenciones (ver informe de estándares de codificación):
+ *  - Clases en kebab-case con metodología BEM: bloque__elemento--modificador.
+ *  - Cada componente se arma con utilidades de Tailwind mediante @apply.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== BASE: estilos globales ===== */
+@layer base {
+  /* Excepción justificada de !important: garantiza que el atributo hidden
+     siempre oculte el elemento, aunque su clase defina "display". */
+  [hidden] {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-ink antialiased;
+  }
+
+  main {
+    @apply mx-auto max-w-6xl px-4 py-6 focus:outline-none;
+  }
+
+  h1 {
+    @apply text-3xl font-extrabold;
+  }
+
+  fieldset {
+    @apply mb-6 rounded-2xl border border-slate-200 bg-white p-5;
+  }
+
+  legend {
+    @apply px-2 font-bold;
+  }
+}
+
+/* ===== COMPONENTES ===== */
+@layer components {
+  /* --- Accesibilidad --- */
+  .skip {
+    @apply absolute -top-12 left-2 z-50 rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white focus:top-2;
+  }
+
+  .sr {
+    @apply sr-only;
+  }
+
+  /* --- Encabezado --- */
+  .hdr {
+    @apply sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur;
+  }
+
+  .hdr__in {
+    @apply mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2 sm:flex-nowrap sm:gap-4;
+  }
+
+  .logo {
+    @apply mr-auto text-xl font-extrabold tracking-tight md:mr-0;
+  }
+
+  .logo span {
+    @apply text-brand-600;
+  }
+
+  .nav {
+    @apply ml-6 hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex;
+  }
+
+  .nav a {
+    @apply hover:text-brand-600;
+  }
+
+  .nav a[aria-current='page'] {
+    @apply font-bold text-brand-600;
+  }
+
+  .search {
+    @apply order-last w-full sm:order-none sm:ml-auto sm:max-w-sm sm:flex-1;
+  }
+
+  .search input {
+    @apply w-full rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+
+  .icon-btn {
+    @apply relative grid h-10 w-10 place-items-center rounded-full text-xl hover:bg-slate-100;
+  }
+
+  .icon-btn svg {
+    @apply h-6 w-6 fill-none stroke-current;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .menu-btn {
+    @apply md:hidden;
+  }
+
+  .badge {
+    @apply absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-600 px-1 text-[11px] font-bold text-white;
+  }
+
+  /* --- Menú lateral (móvil) --- */
+  .drawer {
+    @apply fixed inset-0 z-40 md:hidden;
+  }
+
+  .drawer__fondo {
+    @apply absolute inset-0 bg-ink/50;
+  }
+
+  .drawer__panel {
+    @apply absolute left-0 top-0 flex h-full w-72 flex-col bg-white p-5 shadow-2xl;
+  }
+
+  .drawer__top {
+    @apply flex items-center justify-between;
+  }
+
+  .drawer__nav {
+    @apply mt-5 flex flex-col text-base font-semibold;
+  }
+
+  .drawer__nav a {
+    @apply border-b border-slate-100 py-3 hover:text-brand-600;
+  }
+
+  .drawer__nav small {
+    @apply ml-1 rounded-full bg-rose-100 px-2 py-0.5 text-xs text-rose-600;
+  }
+
+  /* --- Botones --- */
+  .btn {
+    @apply inline-block rounded-xl px-6 py-3 text-center font-bold transition active:scale-95;
+  }
+
+  .btn--primario {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  .btn--claro {
+    @apply bg-white text-brand-700 hover:bg-brand-50;
+  }
+
+  .btn--borde {
+    @apply border border-white/40 font-semibold hover:bg-white/10;
+  }
+
+  .btn--contorno {
+    @apply border border-slate-300 font-semibold hover:bg-slate-50;
+  }
+
+  .btn--sm {
+    @apply px-3.5 py-2 text-sm font-semibold;
+  }
+
+  .btn--full {
+    @apply w-full;
+  }
+
+  /* --- Inicio --- */
+  .banner {
+    @apply rounded-3xl bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 p-8 text-white md:p-14;
+  }
+
+  .banner__txt {
+    @apply max-w-lg;
+  }
+
+  .banner__txt h1 {
+    @apply mt-4 text-4xl leading-tight md:text-5xl;
+  }
+
+  .banner__txt > p:not(.etiqueta) {
+    @apply mt-4 text-lg text-brand-100;
+  }
+
+  .etiqueta {
+    @apply inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .acciones {
+    @apply mt-7 flex flex-wrap gap-3;
+  }
+
+  .beneficios {
+    @apply mt-8 grid grid-cols-2 gap-4 text-center text-sm md:grid-cols-4;
+  }
+
+  .beneficios li {
+    @apply rounded-2xl border border-slate-200 bg-white p-4;
+  }
+
+  .beneficios strong {
+    @apply block font-bold text-brand-700;
+  }
+
+  .beneficios span {
+    @apply mt-1 block text-slate-500;
+  }
+
+  .tit {
+    @apply mt-12 text-2xl font-extrabold;
+  }
+
+  .tit-fila {
+    @apply mt-12 flex items-end justify-between;
+  }
+
+  .tit-fila .tit {
+    @apply mt-0;
+  }
+
+  .tit-fila a {
+    @apply text-sm font-semibold text-brand-600 hover:underline;
+  }
+
+  .categorias {
+    @apply mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7;
+  }
+
+  .categoria {
+    @apply grid place-items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-center text-sm font-semibold hover:border-brand-500 hover:shadow-md;
+  }
+
+  .categoria svg {
+    @apply h-8 w-8 fill-none stroke-current text-brand-600;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* --- Catálogo --- */
+  .migas {
+    @apply mb-1 text-sm text-slate-500;
+  }
+
+  .migas a {
+    @apply hover:text-brand-600;
+  }
+
+  .filtros {
+    @apply mt-5 flex flex-wrap gap-2;
+  }
+
+  .chip {
+    @apply rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-600 transition hover:border-brand-500;
+  }
+
+  .chip--activo {
+    @apply border-brand-600 bg-brand-600 text-white hover:border-brand-600;
+  }
+
+  .barra {
+    @apply mt-5 flex items-center justify-between gap-3 text-sm text-slate-500;
+  }
+
+  .barra label {
+    @apply flex items-center gap-2;
+  }
+
+  .barra select {
+    @apply rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+
+  .rejilla {
+    @apply mt-4 grid grid-cols-2 gap-5 lg:grid-cols-4;
+  }
+
+  .rejilla__vacia {
+    @apply col-span-full py-16 text-center text-slate-400;
+  }
+
+  /* --- Tarjeta de producto --- */
+  .tarjeta {
+    @apply overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .tarjeta__imagen {
+    @apply relative grid h-44 place-items-center bg-gradient-to-br;
+  }
+
+  .tarjeta__icono {
+    @apply h-20 w-20 fill-none stroke-current text-white/95 drop-shadow;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tarjeta__descuento {
+    @apply absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-rose-600;
+  }
+
+  .tarjeta__cuerpo {
+    @apply p-4;
+  }
+
+  .tarjeta__meta {
+    @apply flex items-center justify-between text-xs font-medium text-slate-500;
+  }
+
+  .tarjeta__titulo {
+    @apply mt-1 font-semibold leading-snug;
+  }
+
+  .tarjeta__pie {
+    @apply mt-3 flex flex-wrap items-end justify-between gap-2;
+  }
+
+  .calificacion {
+    @apply inline-flex items-center gap-1 text-xs font-semibold text-amber-500;
+  }
+
+  .calificacion svg {
+    @apply h-4 w-4 fill-current;
+  }
+
+  .precio {
+    @apply text-lg font-extrabold;
+  }
+
+  .precio--anterior {
+    @apply block text-xs font-normal text-slate-400 line-through;
+  }
+
+  /* --- Detalle de producto --- */
+  .detalle {
+    @apply mt-4 grid gap-8 rounded-3xl border border-slate-200 bg-white p-5 md:grid-cols-2 md:p-8;
+  }
+
+  .detalle__imagen {
+    @apply grid min-h-72 place-items-center rounded-2xl bg-gradient-to-br md:min-h-96;
+  }
+
+  .detalle__icono {
+    @apply h-44 w-44 fill-none stroke-current text-white/95 drop-shadow;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .detalle__info {
+    @apply flex flex-col;
+  }
+
+  .detalle__categoria {
+    @apply text-sm font-semibold text-brand-600;
+  }
+
+  .detalle__titulo {
+    @apply mt-1 text-3xl font-extrabold;
+  }
+
+  .detalle__precio {
+    @apply mt-5 flex items-end gap-3 text-4xl font-extrabold;
+  }
+
+  .detalle__precio .precio--anterior {
+    @apply mb-1 text-base;
+  }
+
+  .detalle__descripcion {
+    @apply mt-5 leading-relaxed text-slate-600;
+  }
+
+  .detalle__tallas {
+    @apply mt-6 flex flex-wrap gap-2;
+  }
+
+  .talla {
+    @apply grid h-11 min-w-11 place-items-center rounded-xl border border-slate-200 px-2 text-sm font-semibold transition hover:border-brand-500;
+  }
+
+  .talla--activa {
+    @apply border-brand-600 bg-brand-50 text-brand-700;
+  }
+
+  .detalle__acciones {
+    @apply mt-auto flex flex-wrap gap-3 pt-8;
+  }
+
+  .detalle__acciones .btn--primario {
+    @apply min-w-40 flex-1;
+  }
+
+  .detalle__beneficios {
+    @apply mt-5 space-y-1 text-sm text-slate-500;
+  }
+
+  /* --- Carrito --- */
+  .carrito {
+    @apply mt-6 grid gap-6 lg:grid-cols-3;
+  }
+
+  .carrito__lista {
+    @apply min-w-0 space-y-3 lg:col-span-2;
+  }
+
+  .item {
+    @apply flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3;
+  }
+
+  .item__imagen {
+    @apply grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-gradient-to-br;
+  }
+
+  .item__icono {
+    @apply h-10 w-10 fill-none stroke-current text-white/95;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .item__info {
+    @apply min-w-0 flex-1;
+  }
+
+  .item__nombre {
+    @apply truncate font-semibold;
+  }
+
+  .item__detalle {
+    @apply text-xs text-slate-500;
+  }
+
+  .item__precio {
+    @apply mt-1 font-bold;
+  }
+
+  .item__quitar {
+    @apply p-2 text-slate-400 hover:text-rose-600;
+  }
+
+  .cantidad {
+    @apply flex items-center rounded-xl border border-slate-200;
+  }
+
+  .cantidad button {
+    @apply h-8 w-8 hover:bg-slate-100 disabled:opacity-40;
+  }
+
+  .cantidad span {
+    @apply w-8 text-center text-sm font-semibold;
+  }
+
+  .resumen {
+    @apply h-fit min-w-0 rounded-2xl border border-slate-200 bg-white p-5 lg:sticky lg:top-24;
+  }
+
+  .resumen h2 {
+    @apply text-lg font-extrabold;
+  }
+
+  .resumen__lista {
+    @apply mt-3 space-y-1 border-b border-slate-100 pb-3 text-sm text-slate-600;
+  }
+
+  .resumen__fila {
+    @apply flex justify-between gap-3;
+  }
+
+  .resumen dl {
+    @apply mt-4 space-y-2 text-sm;
+  }
+
+  .resumen dt {
+    @apply text-slate-500;
+  }
+
+  .resumen dd {
+    @apply font-semibold;
+  }
+
+  .resumen__total {
+    @apply mt-4 flex justify-between border-t pt-4 text-lg font-extrabold;
+  }
+
+  .resumen__nota {
+    @apply mt-3 text-center text-xs text-slate-400;
+  }
+
+  .resumen .btn {
+    @apply mt-5 block w-full;
+  }
+
+  .vacio {
+    @apply mt-8 rounded-3xl border border-dashed border-slate-300 bg-white py-20 text-center text-slate-500;
+  }
+
+  .vacio .btn {
+    @apply mt-4;
+  }
+
+  /* --- Formularios (login, pago, contacto) --- */
+  .caja {
+    @apply rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8;
+  }
+
+  .caja--angosta {
+    @apply mx-auto max-w-md;
+  }
+
+  .centro {
+    @apply text-center;
+  }
+
+  .caja h1 {
+    @apply mt-6 text-2xl;
+  }
+
+  .caja > p,
+  .caja form > p {
+    @apply mt-1 text-sm text-slate-500;
+  }
+
+  .tabs {
+    @apply grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-sm font-semibold;
+  }
+
+  .tabs button {
+    @apply rounded-lg py-2 text-slate-500 transition;
+  }
+
+  .tabs button[aria-selected='true'] {
+    @apply bg-white text-brand-700 shadow;
+  }
+
+  .campo {
+    @apply mt-4;
+  }
+
+  .campo label {
+    @apply mb-1 block text-sm font-medium;
+  }
+
+  .campo input,
+  .campo select,
+  .campo textarea {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+
+  .campo [aria-invalid='true'] {
+    @apply border-rose-500 focus:ring-rose-400;
+  }
+
+  .error {
+    @apply mt-1 block min-h-4 text-xs text-rose-600;
+  }
+
+  .fila-opciones {
+    @apply mt-4 flex items-center justify-between text-sm;
+  }
+
+  .fila-opciones a {
+    @apply font-semibold text-brand-600 hover:underline;
+  }
+
+  .check {
+    @apply flex items-center gap-2 text-slate-600;
+  }
+
+  .check input {
+    @apply accent-brand-600;
+  }
+
+  .caja form .btn,
+  .dos-col form .btn {
+    @apply mt-5;
+  }
+
+  .opcion {
+    @apply mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 text-sm font-medium hover:border-brand-500;
+  }
+
+  .opcion input {
+    @apply accent-brand-600;
+  }
+
+  .dos-col {
+    @apply mt-6 grid items-start gap-6 lg:grid-cols-3;
+  }
+
+  .dos-col > :first-child {
+    @apply lg:col-span-2;
+  }
+
+  .datos {
+    @apply space-y-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm;
+  }
+
+  .datos dt {
+    @apply font-semibold;
+  }
+
+  .datos dd {
+    @apply text-slate-600;
+  }
+
+  /* --- Pie de página y avisos --- */
+  .pie {
+    @apply mt-16 bg-ink text-slate-300;
+  }
+
+  .pie__in {
+    @apply mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm md:grid-cols-3;
+  }
+
+  .pie__in a {
+    @apply block hover:text-white;
+  }
+
+  .pie .logo {
+    @apply text-white;
+  }
+
+  .toast {
+    @apply pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-white opacity-0 shadow-lg transition;
+  }
+
+  .toast--visible {
+    @apply translate-y-0 opacity-100;
+  }
+}

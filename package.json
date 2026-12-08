@@ -1,0 +1,13 @@
+{
+  "name": "sportzone-ecommerce",
+  "version": "0.2.0",
+  "description": "SportZone: e-commerce de artículos deportivos (HTML, Tailwind CSS y JavaScript).",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
